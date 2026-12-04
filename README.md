@@ -50,3 +50,9 @@ The key lives in this repo so any rotation is visible in git history.
 - [Network isolation: Standard and Docker Strong](docs/network-isolation.md) — firewall the core away from MSGET's hosted services.
 - [Capturing the broker's traffic](docs/traffic-capture.md) — watch hosted-service traffic yourself with your own CA.
 - [Backup, restore, and deletion of local state](docs/backup-and-deletion.md) — what is on disk, and how to remove it.
+
+## Reporting problems
+
+[Open an issue](https://github.com/msget-app/msget/issues/new/choose) for a bug or a feature request. Issues are public: the bug form lists what to remove first (message text, phone numbers, email addresses, Apple IDs, secrets and the hardware profile). Include the error's `code` and `data.reason` when a request fails; they contain no personal data.
+
+Report security problems privately, as [SECURITY.md](SECURITY.md) describes.

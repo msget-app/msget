@@ -42,6 +42,13 @@ body:
         - Other
     validations:
       required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        In the dashboard, open Deployment and select **Copy diagnostics**, or run `msgetctl diagnostics`. The block holds no account, Apple ID, phone number, message or secret. It needs MSGET 0.3.187 or later.
+      render: json
   - type: dropdown
     id: area
     attributes:

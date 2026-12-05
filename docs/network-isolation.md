@@ -6,7 +6,11 @@ The shipped Compose example is the **Standard** setup: core and broker sit
 on separate container networks, and the core is built to reach MSGET's
 hosted services only through the broker. Standard does not stop a
 compromised or modified core from opening its own connections — its
-network has ordinary outbound access, which it needs for Apple.
+network has ordinary outbound access, which it needs for Apple. Since
+version 0.3.189, the core also asks Docker Hub (`hub.docker.com`) for the
+newest public `msget/msget-app` tag every 12 hours, to show when a newer
+release is available. That request carries no deployment, account, or version
+data.
 
 **Strong** adds host firewall rules so that, at the network layer:
 

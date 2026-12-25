@@ -59,7 +59,11 @@ the schema from 2 through 3 to 4. v0.3.191 cannot open the migrated database.
    to stop the stack and archive **all of `/state`**. Leave the stack stopped.
 3. Configure Compose to use v0.3.195 for core and broker and a compatible
    dashboard version.
-4. Follow [Backup](#backup) step 3 to start the stack and check the dashboard.
+4. Run `docker compose pull` for the core and broker. Pull the dashboard
+   separately with `docker pull <dashboard-image>`, replacing `<dashboard-image>`
+   with the full image reference from the dashboard volume's `source:` in
+   `compose.yaml`. Compose does not pull this image with the services.
+5. Follow [Backup](#backup) step 3 to start the stack and check the dashboard.
 
 ## Downgrade to v0.3.191
 

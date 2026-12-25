@@ -47,6 +47,32 @@ backups encrypted and access-controlled accordingly.
 3. Start again with `docker compose up -d` and confirm the dashboard
    shows your existing setup.
 
+## Upgrade from v0.3.191 to v0.3.195
+
+Read the [changelog](https://msget.app/changelog/) before you upgrade.
+When v0.3.195 opens `imessage-history.sqlite3`, it automatically migrates
+the schema from 2 through 3 to 4. v0.3.191 cannot open the migrated database.
+
+1. Record the running core, broker, and dashboard image versions or digests
+   for rollback. For `latest`, record the digest.
+2. Before the first start of v0.3.195, follow [Backup](#backup) steps 1–2
+   to stop the stack and archive **all of `/state`**. Leave the stack stopped.
+3. Configure Compose to use v0.3.195 for core and broker and a compatible
+   dashboard version.
+4. Follow [Backup](#backup) step 3 to start the stack and check the dashboard.
+
+## Downgrade to v0.3.191
+
+The restored state will not include changes made after the pre-upgrade backup.
+
+1. Stop the upgraded stack with `docker compose down`. Leave it stopped.
+2. Archive the upgraded `/state` separately from the pre-upgrade backup.
+3. Restore the entire pre-upgrade backup into a fresh `msget-state` volume.
+   Preserve ownership for UID/GID `65532:65532`.
+4. Configure Compose to use the restored volume. Select the recorded
+   v0.3.191 core and broker images and the previous compatible dashboard image.
+5. Start only the restored stack with `docker compose up -d`.
+
 ## Restore / move to another host
 
 1. Stop the old deployment and leave it stopped (see the warning below).

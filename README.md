@@ -8,7 +8,7 @@ This repository holds MSGET's setup and operator tools: an agent skill that runs
 - Check that you qualify first: [msget.app/get-started/](https://msget.app/get-started/)
 - The MCP interface in detail: [msget.app/imessage-mcp-server/](https://msget.app/imessage-mcp-server/)
 - Install: the [Docker Hub guide](https://hub.docker.com/r/msget/msget-app) has the Compose file and exact commands.
-- Before you upgrade, check the [changelog](https://msget.app/changelog/) and [back up your local state](docs/backup-and-deletion.md#backup).
+- Before you upgrade, check the [changelog](https://msget.app/changelog/).
 
 ## What MSGET does
 
